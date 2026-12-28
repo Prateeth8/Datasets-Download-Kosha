@@ -8,6 +8,7 @@ that the calibration says the cameras have.
 | `download.sh` | fetches the sessions into `/workspace/prateeth/six-cam-data/` |
 | `sixcam.py` | session reader: time alignment, frame decoding, motion, calibration, overlap; also a command line |
 | `vpr_methods.py` | BoW, VLAD, NetVLAD, Patch-NetVLAD, EigenPlaces, SALAD, BoQ, MegaLoc |
+| `overlap_check.py` | overlap between the six frames of chosen moments: each method's similarity next to the calibrated overlap |
 | `vpr_benchmark.py` | runs the methods and writes `results.md`, `results.json`, `benchmark.png` |
 
 ## On the pod
@@ -21,6 +22,10 @@ python sixcam.py sync    $D/session1           # alignment check; should print m
 python sixcam.py overlap $D/session1           # 6x6 overlap from calibration.json
 python sixcam.py moment  $D/session1 --at 585 --out moment.png
 
+python overlap_check.py $D/session1                 # 20 moments, six frames each; a few minutes
+python overlap_check.py $D/session1 --at 585        # one moment
+
+# only if you want the full retrieval benchmark:
 python vpr_benchmark.py $D/session1 --smoke    # 12 moments: does every method load and run?
 python vpr_benchmark.py $D/session1 --out vpr_out_s1
 python vpr_benchmark.py $D/session2 --out vpr_out_s2

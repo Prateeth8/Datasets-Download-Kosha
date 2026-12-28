@@ -315,7 +315,8 @@ def describe_patchnetvlad(paths, ctx, size_hw=(480, 640), patch=5, num_pcs=512):
                 row = np.where(ctx.allowed[t], sim[q, col], -np.inf)
                 top = np.argsort(-row)[:ctx.rerank]
                 cand.extend(col[top[np.isfinite(row[top])]].tolist())
-            out[q, cand] = 2.0 + match(q, cand)
+            if cand:
+                out[q, cand] = 2.0 + match(q, cand)
     seconds = time.time() - t0
     if ctx.device.startswith("cuda"):
         torch.cuda.empty_cache()
