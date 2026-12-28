@@ -1,0 +1,11 @@
+# torch and torchvision: use the ones already on the pod (CUDA build); install them only if missing
+numpy
+opencv-python-headless
+scikit-learn
+matplotlib
+# MegaLoc weights
+huggingface_hub
+safetensors
+# SALAD's torch.hub entry imports these
+pytorch-lightning
+pytorch-metric-learning
