@@ -31,8 +31,8 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-EUROC_DIR = Path("/workspace/prateeth/euroc-mav-hall")
-TUM_DIR = Path("/workspace/prateeth/tum-vi-outdoor")
+EUROC_DIR = Path("/workspace/prateeth/Euroc-Mav-Hall")
+TUM_DIR = Path("/workspace/prateeth/TUM-VIO")
 
 # ETH Research Collection (DSpace) bitstreams: name -> (uuid, md5)
 EUROC_API = "https://www.research-collection.ethz.ch/server/api/core/bitstreams/{}/content"
